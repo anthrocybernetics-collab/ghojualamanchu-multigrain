@@ -4,6 +4,7 @@ import { read } from './pheromone';
 import { searxng } from './search';
 
 export interface Check { name: string; state: 'ok' | 'off' | 'bad'; detail: string }
+
 export async function doctor(home: string, now: number, env: NodeJS.ProcessEnv): Promise<Check[]> {
   const out: Check[] = [];
   const add = (name: string, state: Check['state'], detail: string): void => { out.push({ name, state, detail }); };
