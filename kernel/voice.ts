@@ -4,6 +4,7 @@
  * so the model never decides what is said, only how.
  */
 export interface VoiceConfig { model: string; host: string }
+
 export function voiceFromEnv(env: NodeJS.ProcessEnv): VoiceConfig | null {
   if (!env.GHOJU_MODEL) return null;
   const host = env.GHOJU_OLLAMA || 'http://127.0.0.1:11434';
